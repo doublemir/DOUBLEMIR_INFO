@@ -77,7 +77,7 @@
 
     <!-- ТАЙМЕР ДО РЕЛИЗА -->
   <div class="release-timer" id="releaseTimer">
-  <span class="release-timer-label">До релиза · 27.11</span>
+  <span class="release-timer-label">До релиза · 01.01.2027</span>
   <span class="release-timer-sep"></span>
   <span class="timer-unit"><b id="tDays">00</b><i>д</i></span>
   <span class="timer-unit"><b id="tHours">00</b><i>ч</i></span>
@@ -756,8 +756,8 @@ function shareTrack(trackName) {
 
   if (!dEl || !hEl || !mEl || !sEl) return;
 
-  // 27 ноября 2026, 00:00 (месяц 10 = ноябрь, месяцы считаются с нуля)
-  const releaseDate = new Date(2026, 10, 27, 0, 0, 0);
+  // 1 января 2027, 00:00 (месяц 0 = январь, месяцы считаются с нуля)
+  const releaseDate = new Date(2027, 0, 01, 0, 0, 0);
   const FINAL_TEXT = 'SEE YOU SOON · НОВЫЙ РЕЛИЗ СКОРО';
 
   function pad(n) { return String(n).padStart(2, '0'); }
