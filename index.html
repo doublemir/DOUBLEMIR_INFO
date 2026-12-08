@@ -13,14 +13,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=26">
 </head>
 <body>
-<!-- ПАСХАЛКА: ВЗЛОМ САЙТА -->
-<div class="hack-overlay" id="hackOverlay">
-  <div class="hack-banner" id="hackBanner">ACCESS GRANTED</div>
-  <pre class="hack-code" id="hackCode"></pre>
-</div>
 <div class="scroll-progress"></div>
 
 <!-- ВОЗРАСТНОЕ ПРЕДУПРЕЖДЕНИЕ -->
@@ -44,9 +39,6 @@
     </div>
   </div>
 </div>
-
-<div class="cursor-dot"></div>
-<div class="cursor-ring"></div>
 
 <!-- НАВИГАЦИЯ -->
 <header class="nav">
@@ -75,31 +67,52 @@
       <span style="--i:8">R</span>
     </h1>
 
-    <!-- ТАЙМЕР ДО РЕЛИЗА -->
-  <div class="release-timer" id="releaseTimer">
-  <span class="release-timer-label">До релиза · 01.01.2027</span>
-  <span class="release-timer-sep"></span>
-  <span class="timer-unit"><b id="tDays">00</b><i>д</i></span>
-  <span class="timer-unit"><b id="tHours">00</b><i>ч</i></span>
-  <span class="timer-unit"><b id="tMinutes">00</b><i>м</i></span>
-  <span class="timer-unit"><b id="tSeconds">00</b><i>с</i></span>
-</div>
-    <p>Российский рэп-исполнитель</p>
-    <a href="music.html" class="btn">Слушать</a>   
+    <!-- ТИЗЕР (опущен ниже) -->
+    <div class="shhh-teaser">
+      <div class="shhh-divider">
+        <span></span>
+        <i>новый альбом</i>
+        <span></span>
+      </div>
+
+      <div class="shhh-word" aria-label="shhhh...">
+        <span style="--i:0">s</span>
+        <span style="--i:1">h</span>
+        <span style="--i:2">h</span>
+        <span style="--i:3">h</span>
+        <span style="--i:4">h</span>
+        <em class="shhh-dots"><span>.</span><span>.</span><span>.</span></em>
+      </div>
+
+      <!-- Таймер одной строкой -->
+      <div class="release-timer" id="releaseTimer">
+        <span class="timer-unit"><b id="tDays">00</b><i>д</i></span>
+        <span class="timer-sep">:</span>
+        <span class="timer-unit"><b id="tHours">00</b><i>ч</i></span>
+        <span class="timer-sep">:</span>
+        <span class="timer-unit"><b id="tMinutes">00</b><i>м</i></span>
+        <span class="timer-sep">:</span>
+        <span class="timer-unit"><b id="tSeconds">00</b><i>с</i></span>
+      </div>
+    </div>
+
+    <a href="music.html" class="btn">Слушать</a>
+  </div>
+
+  <!-- БЛОК ПЛОЩАДОК -->
+  <div class="hero-platforms-wrap">
+    <p class="hero-platforms-title">Слушайте DOUBLEMIR на площадках</p>
+    <div class="hero-platforms">
+      <a href="https://music.yandex.ru/artist/23892391" target="_blank" rel="noopener" class="platform">Яндекс Музыка</a>
+      <a href="https://vk.ru/artist/doublemir" target="_blank" rel="noopener" class="platform">VK Музыка</a>
+      <a href="https://open.spotify.com/artist/6QOhvpdUcvgJDtN43TU01j?si=pQw4crt9RiyB2yf0tRZgUw" target="_blank" rel="noopener" class="platform">Spotify</a>
+      <a href="https://music.apple.com/us/artist/doublemir/1817949848" target="_blank" rel="noopener" class="platform">Apple Music</a>
+      <a href="https://mts-music-spo.onelink.me/sKFX/ce7fkwe7" target="_blank" rel="noopener" class="platform">Kion Музыка</a>
+      <a href="https://www.deezer.com/ru/artist/328396851" target="_blank" rel="noopener" class="platform">Deezer</a>
+      <a href="https://on.soundcloud.com/bdGn3wvUqmsUhd1IBZ" target="_blank" rel="noopener" class="platform">SoundCloud</a>
+    </div>
   </div>
 </section>
-
-<!-- БЕГУЩАЯ СТРОКА -->
-<div class="marquee">
-  <div class="marquee-track">
-    <span>DOUBLEMIR · RAP · MUSIC · </span>
-    <span>DOUBLEMIR · RAP · MUSIC · </span>
-    <span>DOUBLEMIR · RAP · MUSIC · </span>
-    <span>DOUBLEMIR · RAP · MUSIC · </span>
-    <span>DOUBLEMIR · RAP · MUSIC · </span>
-    <span>DOUBLEMIR · RAP · MUSIC · </span>
-  </div>
-</div>
 
 <!-- ОБО МНЕ -->
 <section id="about" class="section reveal">
@@ -125,7 +138,7 @@
         <img src="img/m1000x1000 (5).jpg" alt="Обложка альбома «17» DOUBLEMIR">
       </div>
       <h3>«17»</h3>
-      <p class="meta">Альбом · 13 февраля 2026</p>
+      <p class="meta">Альбом · 13.02.2026</p>
       <p>Дебютный альбом в жанре хип-хоп/рэп. Фиты: nebedolaga, SAKFAER, f1ckit, de sent Bennett, vasyapalkiin, TOMMYTEMA, DJ ЦЕПЬ, Падший ангел, weexymep.</p>
     </div>
     <div class="album-card">
@@ -133,53 +146,45 @@
         <img src="img/m1000x1000 (1).jpg" alt="Обложка EP «Время покажет!!!» DOUBLEMIR">
       </div>
       <h3>«Время покажет!!!»</h3>
-      <p class="meta">EP · 3 июля 2026</p>
+      <p class="meta">EP · 03.07.2026</p>
       <p>Сольный мини-альбом из 5 треков: «Девочка мечты» (Intro), «Мне похуй», «Pull up», «Егермейстер», «Доля правды».</p>
     </div>
     <div class="album-card">
       <div class="album-cover">
-        <img src="img/54452604-b8d2-4164-8fcb-5f3a66c9eb6f.jpg" alt="Синглы DOUBLEMIR">
+        <img src="img/54452604-b8d2-4164-8fcb-5f3a66c9eb6f.jpg" alt="REALLY BASTARD DOUBLEMIR">
       </div>
       <h3>REALLY BASTARD</h3>
-      <p class="meta">SoundCloud EP · 25 сентября 2026</p>
+      <p class="meta">SoundCloud EP · 25.09.2026</p>
       <p>Сольный мини-альбом, выпущенный только на SoundCloud.</p>
+    </div>
+    <div class="album-card album-card-secret">
+      <div class="album-cover album-cover-secret">
+        <span>shhhh...</span>
+      </div>
+      <h3>shhhh...</h3>
+      <p class="meta">Альбом · 01.01.2027</p>
+      <p>Пока это секрет, но что-то уже на подходе. 2027-й начнётся с этого. Новая эра.</p>
     </div>
   </div>
 </section>
 
-<!-- КНОПКА НА СТРАНИЦУ МУЗЫКИ -->
-<section class="section reveal music-section">
+<!-- СЕКЦИЯ: МУЗЫКА (ПЛЕЕР) -->
+<section class="section reveal">
   <h2>Музыка</h2>
-  <p class="platforms-label">Все треки DOUBLEMIR — на отдельной странице</p>
-  <a href="music.html" class="btn">🎵 Слушать всю музыку</a>
+  <div class="player-wrapper">
+    <p class="player-label">Плейлист на Яндекс Музыке</p>
+    <iframe
+      frameborder="0"
+      allow="clipboard-write"
+      style="border:none; width:100%; height:556px; border-radius:12px;"
+      width="100%"
+      height="556"
+      src="https://music.yandex.ru/iframe/playlist/PolinaKluch227/1015">
+      Слушайте <a href="https://music.yandex.ru/playlists/4b797e54-d6e9-4b65-b0c1-8a63eb275403?utm_source=web&utm_medium=copy_link">Doublemir</a>
+      — <a href="https://music.yandex.ru/users/PolinaKluch227">PolinaKluch227</a> на Яндекс Музыке
+    </iframe>
+  </div>
 </section>
-
-<!-- СТРИМИНГОВЫЕ ПЛАТФОРМЫ -->
-<p class="platforms-label">Слушайте DOUBLEMIR на площадках:</p>
-<div class="platforms">
-  <a href="https://music.yandex.ru/artist/23892391" target="_blank" rel="noopener" class="platform">Яндекс Музыка</a>
-  <a href="https://vk.ru/artist/doublemir" target="_blank" rel="noopener" class="platform">VK Музыка</a>
-  <a href="https://open.spotify.com/artist/6QOhvpdUcvgJDtN43TU01j?si=pQw4crt9RiyB2yf0tRZgUw" target="_blank" rel="noopener" class="platform">Spotify</a>
-  <a href="https://music.apple.com/us/artist/doublemir/1817949848" target="_blank" rel="noopener" class="platform">Apple Music</a>
-  <a href="https://mts-music-spo.onelink.me/sKFX/ce7fkwe7" target="_blank" rel="noopener" class="platform">Kion Музыка</a>
-  <a href="https://www.deezer.com/ru/artist/328396851" target="_blank" rel="noopener" class="platform">Deezer</a>
-  <a href="https://on.soundcloud.com/bdGn3wvUqmsUhd1IBZ" target="_blank" rel="noopener" class="platform">SoundCloud</a>
-</div>
-
-<!-- ВСТРОЕННЫЙ ПЛЕЕР ЯНДЕКС МУЗЫКИ -->
-<div class="player">
-  <p class="player-label">DOUBLEMIR — плейлист на Яндекс Музыке</p>
-  <iframe
-    frameborder="0"
-    allow="clipboard-write"
-    style="border:none;width:100%;height:556px;border-radius:14px;"
-    width="100%"
-    height="556"
-    src="https://music.yandex.ru/iframe/playlist/PolinaKluch227/1015">
-    Слушайте <a href="https://music.yandex.ru/playlists/4b797e54-d6e9-4b65-b0c1-8a63eb275403?utm_source=web&utm_medium=copy_link">Doublemir</a>
-    — <a href="https://music.yandex.ru/users/PolinaKluch227">PolinaKluch227</a> на Яндекс Музыке
-  </iframe>
-</div>
 
 <!-- КОНТАКТЫ / СОЦСЕТИ -->
 <footer id="contact" class="section dark reveal">
@@ -199,37 +204,20 @@
 <button id="toTop" aria-label="Наверх">↑</button>
 
 <script>
-  const players = document.querySelectorAll('audio');
-  players.forEach(player => {
-    player.addEventListener('play', () => {
-      players.forEach(other => {
-        if (other !== player) {
-          other.pause();
-          other.currentTime = 0;
-        }
-      });
-    });
-  });
-</script>
-
-<script>
   /* ---------- ПРИНУДИТЕЛЬНО НАВЕРХ ПРИ ЗАГРУЗКЕ ---------- */
   if ('scrollRestoration' in history) {
     history.scrollRestoration = 'manual';
   }
-
-  // убираем якорь из URL, если он есть
   if (window.location.hash) {
     history.replaceState(null, '', window.location.pathname + window.location.search);
   }
-
   window.scrollTo(0, 0);
   document.addEventListener('DOMContentLoaded', () => window.scrollTo(0, 0));
   window.addEventListener('load', () => window.scrollTo(0, 0));
   setTimeout(() => window.scrollTo(0, 0), 100);
   setTimeout(() => window.scrollTo(0, 0), 300);
 
-  /* ---------- REVEAL-АНИМАЦИЯ ---------- */
+  /* ---------- REVEAL ---------- */
   const revealElements = document.querySelectorAll('.reveal');
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
@@ -241,7 +229,7 @@
   }, { threshold: 0.15 });
   revealElements.forEach(el => observer.observe(el));
 
-  /* ---------- ВОЗРАСТНОЕ ПРЕДУПРЕЖДЕНИЕ ---------- */
+  /* ---------- AGE GATE ---------- */
   (function () {
     const gate = document.getElementById('ageGate');
     if (!gate) return;
@@ -259,25 +247,21 @@
     const gate = document.getElementById('ageGate');
     if (gate) gate.classList.add('hide');
     document.body.style.overflow = '';
-
-    // убираем якорь и остаёмся наверху
     if (window.location.hash) {
       history.replaceState(null, '', window.location.pathname + window.location.search);
     }
     window.scrollTo(0, 0);
   }
-
   function ageDeny() {
     document.getElementById('ageQuestion').style.display = 'none';
     document.getElementById('ageDenied').style.display = '';
   }
-
   function ageBack() {
     document.getElementById('ageDenied').style.display = 'none';
     document.getElementById('ageQuestion').style.display = '';
   }
 
-  /* ---------- ПОЛОСА ПРОГРЕССА ---------- */
+  /* ---------- ПРОГРЕСС ---------- */
   const progressBar = document.querySelector('.scroll-progress');
   if (progressBar) {
     window.addEventListener('scroll', () => {
@@ -287,7 +271,7 @@
     });
   }
 
-  /* ---------- КНОПКА «НАВЕРХ» ---------- */
+  /* ---------- НАВЕРХ ---------- */
   const toTop = document.getElementById('toTop');
   if (toTop) {
     window.addEventListener('scroll', () => {
@@ -297,42 +281,15 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   }
+</script>
 
-  /* ---------- ЭКВАЛАЙЗЕР ---------- */
-  document.querySelectorAll('.track').forEach(track => {
-    const audio = track.querySelector('audio');
-    if (!audio) return;
-    audio.addEventListener('play', () => {
-      document.querySelectorAll('.track.playing').forEach(t => t.classList.remove('playing'));
-      track.classList.add('playing');
-    });
-    audio.addEventListener('pause', () => track.classList.remove('playing'));
-    audio.addEventListener('ended', () => track.classList.remove('playing'));
-  });
-
-  /* ---------- СЧЁТЧИК ПРОСЛУШИВАНИЙ ---------- */
-  document.querySelectorAll('.track').forEach(track => {
-    const audio = track.querySelector('audio');
-    const counter = track.querySelector('.track-plays');
-    if (!audio || !counter) return;
-    const key = 'plays_' + counter.dataset.playsFor;
-    const saved = localStorage.getItem(key);
-    if (saved) counter.textContent = 'Вы слушали ' + saved + ' раз';
-    audio.addEventListener('ended', () => {
-      const current = parseInt(localStorage.getItem(key) || '0', 10) + 1;
-      localStorage.setItem(key, current);
-      counter.textContent = 'Вы слушали ' + current + ' раз';
-    });
-  });
-
-  /* ---------- ПАСХАЛКА ---------- */
+<script>
+  /* ---------- ПАСХАЛКА: GOAT ---------- */
   (function () {
     const logo = document.querySelector('.logo');
     if (!logo) return;
     let clicks = 0;
     let timer = null;
-    logo.style.cursor = 'pointer';
-    logo.style.userSelect = 'none';
     logo.addEventListener('click', () => {
       clicks++;
       clearTimeout(timer);
@@ -347,7 +304,6 @@
     function triggerEasterEgg() {
       document.body.style.transition = 'filter 0.4s ease';
       document.body.style.filter = 'invert(1) hue-rotate(180deg)';
-
       const hero = document.querySelector('.hero');
       if (!hero) return;
       hero.scrollIntoView({ behavior: 'instant', block: 'start' });
@@ -398,8 +354,8 @@
           el.style.fontSize = fontSize + 'px';
           el.style.fontWeight = '900';
           el.style.letterSpacing = '4px';
-          el.style.color = '#c8ff00';
-          el.style.textShadow = '0 0 25px rgba(200,255,0,0.95), 0 0 50px rgba(200,255,0,0.6)';
+          el.style.color = '#e8e4d8';
+          el.style.textShadow = '0 0 25px rgba(232,228,216,0.9), 0 0 50px rgba(232,228,216,0.5)';
           el.style.opacity = '0';
           el.style.transform = 'translate(-50%, -50%) scale(0.2) rotate(' + (Math.random() * 80 - 40) + 'deg)';
           el.style.transition = 'opacity 0.4s ease, transform 0.8s cubic-bezier(0.34,1.56,0.64,1)';
@@ -422,461 +378,136 @@
       }, 50);
     }
   })();
+</script>
 
-  /* ---------- АВТОПЕРЕКЛЮЧЕНИЕ + SHUFFLE ---------- */
-  let shuffleMode = false;
-  let shuffleQueue = [];
-  let switching = false;
+<script>
+  /* ---------- ТАЙМЕР ДО РЕЛИЗА ---------- */
+  (function () {
+    const wrap = document.getElementById('releaseTimer');
+    if (!wrap) return;
 
-  function getAllTracks() {
-    return Array.from(document.querySelectorAll('.track'));
-  }
+    const dEl = document.getElementById('tDays');
+    const hEl = document.getElementById('tHours');
+    const mEl = document.getElementById('tMinutes');
+    const sEl = document.getElementById('tSeconds');
+    if (!dEl || !hEl || !mEl || !sEl) return;
 
-  function playTrackAuto(track) {
-    if (!track) return;
-    switching = true;
-    track.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    document.querySelectorAll('audio').forEach(a => {
-      if (a !== track.querySelector('audio')) {
-        a.pause();
-        a.currentTime = 0;
-      }
-    });
-    setTimeout(() => {
-      const audio = track.querySelector('audio');
-      if (audio) {
-        audio.currentTime = 0;
-        audio.play().catch(() => {});
-      }
-      switching = false;
-    }, 500);
-  }
+    const releaseDate = new Date(2027, 0, 1, 0, 0, 0);
+    const FINAL_TEXT = 'shhhh... теперь слышно';
 
-  function shuffleArray(arr) {
-    const a = arr.slice();
-    for (let i = a.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [a[i], a[j]] = [a[j], a[i]];
+    function pad(n) { return String(n).padStart(2, '0'); }
+
+    function showReleased() {
+      clearInterval(timerId);
+      wrap.classList.add('released');
+      wrap.innerHTML = '<span class="release-out-now">' + FINAL_TEXT + '</span>';
     }
-    return a;
-  }
 
-  getAllTracks().forEach(track => {
-    const audio = track.querySelector('audio');
-    if (!audio) return;
-    audio.addEventListener('ended', () => {
-      if (switching) return;
-      const tracks = getAllTracks();
-      if (shuffleMode) {
-        let next = shuffleQueue.shift();
-        if (!next) {
-          const others = tracks.filter(t => t !== track);
-          shuffleQueue = shuffleArray(others);
-          next = shuffleQueue.shift();
-        }
-        playTrackAuto(next || tracks[0]);
-      } else {
-        const idx = tracks.indexOf(track);
-        const next = tracks[idx + 1] || tracks[0];
-        playTrackAuto(next);
-      }
-    });
-  });
-
-  const randomBtn = document.getElementById('randomTrack');
-  if (randomBtn) {
-    const newBtn = randomBtn.cloneNode(true);
-    randomBtn.parentNode.replaceChild(newBtn, randomBtn);
-    newBtn.addEventListener('click', () => {
-      shuffleMode = true;
-      const tracks = getAllTracks();
-      if (!tracks.length) return;
-      const first = tracks[Math.floor(Math.random() * tracks.length)];
-      const others = tracks.filter(t => t !== first);
-      shuffleQueue = shuffleArray(others);
-      playTrackAuto(first);
-    });
-  }
-
-  getAllTracks().forEach(track => {
-    const audio = track.querySelector('audio');
-    if (!audio) return;
-    audio.addEventListener('mousedown', () => {
-      shuffleMode = false;
-      shuffleQueue = [];
-    });
-    audio.addEventListener('touchstart', () => {
-      shuffleMode = false;
-      shuffleQueue = [];
-    });
-  });
-
-
-/* ---------- ПОДЕЛИТЬСЯ ТРЕКОМ ---------- */
-function shareTrack(trackName) {
-  const anchorMap = {
-    // ---------- ВРЕМЯ ПОКАЖЕТ!!! (EP) ----------
-    'Девочка мечты(intro)': 'devochka-mechty',
-    'Мне похуй':            'mne-poxyi',
-    'Pull Up':              'pull-up',
-    'Егермейстер':          'jagermeister',
-    'Доля правды':          'dolya-pravdy',
-
-    // ---------- REALLY BASTARD (SoundCloud EP) ----------
-    'Наебал':               'naebal',
-    'Пантера':              'pantera',
-    'Похуй ваще':           'pohuy-vashe',
-    'Секс по телефону':     'sex-phone',
-    'Bad Star':             'bad-star',
-
-    // ---------- "17" (альбом) ----------
-    'Влиятельный':          'vliyatelny',
-    'Треп хата':            'trap-hata',
-    'Yau':                  'yau',
-    'HAHAHA':               'hahaha',
-    'USA MONEY':            'usa-money',
-    'МОДЕЛЬ':               'model',
-    'Флоронсе':             'floronce',
-    'Это я':                'eto-ya',
-    'Bonus':                'bonus',
-    'Точка':                'tochka',
-
-    // ---------- СИНГЛЫ ----------
-    'Стерва':                                       'sterva',
-    'YMIP feat. DOUBLEMIR — only SEX':              'only-sex',
-    'W double, DOUBLEMIR — clean girl':             'clean-girl',
-    'DOUBLEMIR, PLOHOYTARASIK — PROJECT X':         'project-x',
-    'DOUBLEMIR feat. stepanenko — Взгляды под луной':'vzglyady',
-    'Лабубу':                                       'labubu',
-    'Жизнь моя':                                    'zhizn-moya',
-    'Будешь со мной':                               'budes-so-mnoy',
-    'Боль':                                         'bol',
-    'Блондинка':                                    'blondinka',
-    'АйАйАй':                                       'ay-ay-ay',
-    '2026':                                         '2026',
-    'D-EY feat. DOUBLEMIR — Trap Baby':             'trap-baby',
-    'DOUBLEMIR, gogi4, YMIP — откровения':          'otkrovenia'
-  };
-
-  const anchor = anchorMap[trackName] || '';
-  const baseUrl = window.location.origin + '/music.html';
-  const url = anchor ? baseUrl + '#' + anchor : baseUrl;
-  const text = 'Слушай «' + trackName + '» — DOUBLEMIR INFO';
-  const fullText = text + '\n' + url;
-
-  const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-  const isYandex = /YaBrowser/i.test(navigator.userAgent);
-
-  if (isMobile && !isYandex && navigator.share) {
-    navigator.share({
-      title: 'DOUBLEMIR INFO — ' + trackName,
-      text: text,
-      url: url
-    }).catch(() => {});
-    return;
-  }
-
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(fullText).then(() => {
-      showCopied(trackName);
-    }).catch(() => {
-      fallbackCopy(fullText, trackName);
-    });
-    return;
-  }
-
-  fallbackCopy(fullText, trackName);
-}
-
-  function showCopied(trackName) {
-    const buttons = document.querySelectorAll('.share-btn');
-    buttons.forEach(btn => {
-      if (btn.textContent.includes('Поделиться') &&
-          btn.getAttribute('onclick').includes(trackName)) {
-        const original = btn.textContent;
-        btn.textContent = '✓ Скопировано';
-        btn.classList.add('copied');
-        setTimeout(() => {
-          btn.textContent = original;
-          btn.classList.remove('copied');
-        }, 1800);
-      }
-    });
-  }
-
-  function fallbackCopy(text, trackName) {
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    ta.style.position = 'fixed';
-    ta.style.left = '-9999px';
-    ta.style.top = '0';
-    document.body.appendChild(ta);
-    ta.focus();
-    ta.select();
-    try {
-      const ok = document.execCommand('copy');
-      if (ok) {
-        showCopied(trackName);
-      } else {
-        prompt('Скопируйте ссылку:', text);
-      }
-    } catch (e) {
-      prompt('Скопируйте ссылку:', text);
+    function tick() {
+      const diff = releaseDate.getTime() - Date.now();
+      if (diff <= 0) { showReleased(); return; }
+      dEl.textContent = pad(Math.floor(diff / 86400000));
+      hEl.textContent = pad(Math.floor((diff % 86400000) / 3600000));
+      mEl.textContent = pad(Math.floor((diff % 3600000) / 60000));
+      sEl.textContent = pad(Math.floor((diff % 60000) / 1000));
     }
-    document.body.removeChild(ta);
-  }
-/* ---------- ПАСХАЛКА: ВЗЛОМ САЙТА ---------- */
-(function () {
-  const title = document.querySelector('.animated-title');
-  if (!title) return;
 
-  const overlay = document.getElementById('hackOverlay');
-  const banner = document.getElementById('hackBanner');
-  const codeBox = document.getElementById('hackCode');
+    const timerId = setInterval(tick, 1000);
+    tick();
+  })();
+</script>
 
-  let clicks = 0;
-  let timer = null;
-  let active = false;
-
-  // случайные строки «кода» для показа
-  const symbols = '!@#$%^&*()_+-=[]{}|;:<>?/0123456789ABCDEFdoublemirАБВГДЕЖЗИКЛМНОПРСТУФ';
-  const hackLines = [
-    '> INITIALIZING EXPLOIT...',
-    '> BYPASSING FIREWALL [OK]',
-    '> INJECTING PAYLOAD... 74%',
-    '> ROOT ACCESS GRANTED',
-    '> DECRYPTING FILES...',
-    '> SOURCE: DOUBLEMIR.INFO',
-    '> SYSTEM VULNERABLE :(',
-    '> UPLOADING VIRUS...',
-    '> CONNECTION STABLE',
-    '> HACKING COMPLETE [100%]',
-    '> WELCOME, DOUBLEMIR',
-    '> 0x18+ — ACCESS LEVEL: GOD'
-  ];
-
-  title.addEventListener('click', () => {
-    if (active) return;
-
-    clicks++;
-    clearTimeout(timer);
-    timer = setTimeout(() => { clicks = 0; }, 2000);
-
-    if (clicks === 5) {
-      clicks = 0;
-      clearTimeout(timer);
-      startHack();
-    }
-  });
-
-  function startHack() {
-    active = true;
-
-    // 1. Тряска + плашка
-    document.body.classList.add('hacking');
-    if (overlay) overlay.classList.add('show');
-    if (banner) banner.textContent = 'ACCESS GRANTED';
-
-    // 2. Поток «кода» в реальном времени
-    let lineIndex = 0;
-    const codeInterval = setInterval(() => {
-      if (!codeBox) return;
-      // случайная строка из готовых
-      const line = hackLines[lineIndex % hackLines.length];
-      lineIndex++;
-
-      // генерируем случайные символы
-      let random = '';
-      for (let i = 0; i < 60; i++) {
-        random += symbols[Math.floor(Math.random() * symbols.length)];
-      }
-
-      codeBox.textContent += line + '\n' + random + '\n';
-
-      // ограничиваем длину, чтобы не лагало
-      const lines = codeBox.textContent.split('\n');
-      if (lines.length > 30) {
-        codeBox.textContent = lines.slice(-25).join('\n');
-      }
-    }, 60);
-
-    // 3. Перепрошивка букв DOUBLEMIR → D0UBLEM1R
+<script>
+  /* ---------- МАГНИТНЫЙ ЗАГОЛОВОК ---------- */
+  document.addEventListener('DOMContentLoaded', () => {
+    const title = document.querySelector('.animated-title');
+    if (!title) return;
     const spans = title.querySelectorAll('span');
-    const originalLetters = [];
-    spans.forEach((span, i) => {
-      originalLetters[i] = span.textContent;
-    });
 
-    const hackTimer = setInterval(() => {
-      spans.forEach((span, i) => {
-        // 30% шанс заменить букву на цифру/символ
-        if (Math.random() < 0.3) {
-          const digits = ['0', '1', '2', '3', '@', '#', '$', '%'];
-          span.textContent = digits[Math.floor(Math.random() * digits.length)];
-        } else {
-          span.textContent = originalLetters[i];
-        }
-      });
-    }, 100);
-
-    // 4. Через секунду меняем плашку
     setTimeout(() => {
-      if (banner) banner.textContent = 'WELCOME TO DOUBLEMIR';
-    }, 1000);
-
-    // 5. Через 3 секунды всё восстанавливаем
-    setTimeout(() => {
-      clearInterval(codeInterval);
-      clearInterval(hackTimer);
-
-      document.body.classList.remove('hacking');
-      if (overlay) overlay.classList.remove('show');
-      if (codeBox) codeBox.textContent = '';
-
-      // буквы возвращаем в исходное
-      spans.forEach((span, i) => {
-        span.textContent = originalLetters[i];
-      });
-
-      active = false;
-    }, 2500);
-  }
-})();
-</script>
-<script>
-/* ---------- ТАЙМЕР ДО РЕЛИЗА ---------- */
-(function () {
-  const wrap = document.getElementById('releaseTimer');
-  if (!wrap) return;
-
-  const dEl = document.getElementById('tDays');
-  const hEl = document.getElementById('tHours');
-  const mEl = document.getElementById('tMinutes');
-  const sEl = document.getElementById('tSeconds');
-
-  if (!dEl || !hEl || !mEl || !sEl) return;
-
-  // 1 января 2027, 00:00 (месяц 0 = январь, месяцы считаются с нуля)
-  const releaseDate = new Date(2027, 0, 01, 0, 0, 0);
-  const FINAL_TEXT = 'SEE YOU SOON · НОВЫЙ РЕЛИЗ СКОРО';
-
-  function pad(n) { return String(n).padStart(2, '0'); }
-
-  function showReleased() {
-    clearInterval(timerId);
-    wrap.classList.add('released');
-    wrap.innerHTML = '<span class="release-out-now">' + FINAL_TEXT + '</span>';
-  }
-
-  function tick() {
-    const diff = releaseDate.getTime() - Date.now();
-
-    if (diff <= 0) {
-      showReleased();
-      return;
-    }
-
-    dEl.textContent = pad(Math.floor(diff / 86400000));
-    hEl.textContent = pad(Math.floor((diff % 86400000) / 3600000));
-    mEl.textContent = pad(Math.floor((diff % 3600000) / 60000));
-    sEl.textContent = pad(Math.floor((diff % 60000) / 1000));
-  }
-
-  const timerId = setInterval(tick, 1000);
-  tick();
-})();
-</script>
-<script>
-/* ---------- 3D НАКЛОН КАРТОЧЕК ---------- */
-document.querySelectorAll('.album-card, .track').forEach(card => {
-  card.addEventListener('mousemove', (e) => {
-    // Проверка: если экран маленький, не наклоняем
-    if (window.innerWidth < 768) return;
-
-    const rect = card.getBoundingClientRect();
-    const x = e.clientX - rect.left; 
-    const y = e.clientY - rect.top;  
-    const centerX = rect.width / 2;
-    const centerY = rect.height / 2;
-    
-    // Угол наклона (10 градусов максимум)
-    const rotateX = ((y - centerY) / centerY) * -10; 
-    const rotateY = ((x - centerX) / centerX) * 10;
-    
-    // Применяем наклон. Важно: убираем transition на время движения
-    card.style.transition = 'none'; 
-    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.03)`;
-    
-    // Добавляем красивую тень при наклоне
-    card.style.boxShadow = `0 15px 35px rgba(0,0,0,0.5), 0 0 20px rgba(200, 255, 0, 0.15)`;
-  });
-
-  card.addEventListener('mouseleave', () => {
-    if (window.innerWidth < 768) return;
-
-    // Возвращаем всё обратно. Возвращаем transition, чтобы было плавно
-    card.style.transition = 'transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.3s ease';
-    card.style.transform = `perspective(1000px) rotateX(0) rotateY(0) scale(1)`;
-    card.style.boxShadow = ''; // Сбрасываем тень
-  });
-});
-</script>
-<script>
-/* ---------- МАГНИТНЫЙ ЭФФЕКТ ДЛЯ ЗАГОЛОВКА ---------- */
-document.addEventListener('DOMContentLoaded', () => {
-  const title = document.querySelector('.animated-title');
-  if (!title) return;
-  
-  const spans = title.querySelectorAll('span');
-
-  // Ждем, пока закончится анимация появления букв (1.5 сек)
-  setTimeout(() => {
-    // Добавляем плавность для возврата на место
-    spans.forEach(span => {
-      span.style.transition = 'transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), color 0.3s, text-shadow 0.3s';
-    });
-
-    title.addEventListener('mousemove', (e) => {
-      const rect = title.getBoundingClientRect();
-      const mouseX = e.clientX - rect.left;
-      const mouseY = e.clientY - rect.top;
-
       spans.forEach(span => {
-        const spanRect = span.getBoundingClientRect();
-        const spanX = spanRect.left - rect.left + spanRect.width / 2;
-        const spanY = spanRect.top - rect.top + spanRect.height / 2;
+        span.style.transition = 'transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), color 0.3s, text-shadow 0.3s';
+      });
 
-        const distX = mouseX - spanX;
-        const distY = mouseY - spanY;
-        const distance = Math.sqrt(distX * distX + distY * distY);
-        
-        const maxDist = 120; // Радиус действия магнита (в пикселях)
+      title.addEventListener('mousemove', (e) => {
+        const rect = title.getBoundingClientRect();
+        const mouseX = e.clientX - rect.left;
+        const mouseY = e.clientY - rect.top;
 
-        if (distance < maxDist) {
-          const force = (maxDist - distance) / maxDist;
-          const moveX = (distX / distance) * force * 20; // Отталкивание по X
-          const moveY = (distY / distance) * force * 20; // Отталкивание по Y
-          
-          span.style.transform = `translate(${-moveX}px, ${-moveY}px) scale(${1 + force * 0.15})`;
-          span.style.color = '#c8ff00';
-          span.style.textShadow = '0 0 20px rgba(200, 255, 0, 0.6)';
-        } else {
+        spans.forEach(span => {
+          const spanRect = span.getBoundingClientRect();
+          const spanX = spanRect.left - rect.left + spanRect.width / 2;
+          const spanY = spanRect.top - rect.top + spanRect.height / 2;
+          const distX = mouseX - spanX;
+          const distY = mouseY - spanY;
+          const distance = Math.sqrt(distX * distX + distY * distY);
+          const maxDist = 120;
+
+          if (distance < maxDist) {
+            const force = (maxDist - distance) / maxDist;
+            const moveX = (distX / distance) * force * 20;
+            const moveY = (distY / distance) * force * 20;
+            span.style.transform = `translate(${-moveX}px, ${-moveY}px) scale(${1 + force * 0.15})`;
+            span.style.color = '#e8e4d8';
+            span.style.textShadow = '0 0 20px rgba(232, 228, 216, 0.6)';
+          } else {
+            span.style.transform = '';
+            span.style.color = '';
+            span.style.textShadow = '';
+          }
+        });
+      });
+
+      title.addEventListener('mouseleave', () => {
+        spans.forEach(span => {
           span.style.transform = '';
           span.style.color = '';
           span.style.textShadow = '';
-        }
+        });
       });
+    }, 1500);
+  });
+</script>
+
+<script>
+  /* ---------- ЗАПРЕТ КОПИРОВАНИЯ ---------- */
+  document.addEventListener('DOMContentLoaded', () => {
+    ['.logo', '.hero h1', '.shhh-word', '.shhh-divider i'].forEach(sel => {
+      document.querySelectorAll(sel).forEach(el => {
+        el.addEventListener('copy', e => e.preventDefault());
+        el.addEventListener('cut', e => e.preventDefault());
+        el.addEventListener('contextmenu', e => e.preventDefault());
+        el.addEventListener('dragstart', e => e.preventDefault());
+        el.addEventListener('selectstart', e => e.preventDefault());
+      });
+    });
+  });
+</script>
+<script>
+  /* ---------- ГЛОБАЛЬНЫЙ ЗАПРЕТ КОПИРОВАНИЯ ---------- */
+  document.addEventListener('DOMContentLoaded', () => {
+    const allowedSelectors = 'a, button, audio, input, .socials *, .platforms *, .hero-platforms *';
+
+    function isAllowed(target) {
+      return target && target.closest && target.closest(allowedSelectors);
+    }
+
+    document.addEventListener('copy', e => {
+      if (!isAllowed(e.target)) e.preventDefault();
     });
 
-    title.addEventListener('mouseleave', () => {
-      spans.forEach(span => {
-        span.style.transform = '';
-        span.style.color = '';
-        span.style.textShadow = '';
-      });
+    document.addEventListener('cut', e => {
+      if (!isAllowed(e.target)) e.preventDefault();
     });
-  }, 1500); // Задержка, чтобы не конфликтовать с появлением
-});
+
+    document.addEventListener('contextmenu', e => {
+      if (!isAllowed(e.target)) e.preventDefault();
+    });
+
+    document.addEventListener('dragstart', e => {
+      if (!isAllowed(e.target)) e.preventDefault();
+    });
+  });
 </script>
 </body>
 </html>
