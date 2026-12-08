@@ -1077,12 +1077,28 @@ img { max-width: 100%; display: block; }
 
 /* ---------- МОБИЛЬНАЯ АДАПТАЦИЯ ---------- */
 @media (max-width: 760px) {
-  .nav { padding: 14px 18px; }
-  .nav nav { gap: 12px; }
-  .nav nav a { font-size: 0.8rem; }
-  .logo { font-size: 0.9rem; letter-spacing: 3px; }
-  .age-mark-nav { padding: 1px 5px; font-size: 0.6rem; }
+  
+  /* --- НАВИГАЦИЯ (ШАПКА) --- */
+  .nav { 
+    padding: 12px 14px; /* Уменьшили отступы */
+    flex-wrap: nowrap;  /* Запрещаем перенос на вторую строку */
+  }
+  .logo { 
+    font-size: 0.85rem; 
+    letter-spacing: 2px; 
+  }
+  .nav nav { 
+    gap: 10px; /* Уменьшили расстояние между ссылками */
+  }
+  .nav nav a { 
+    font-size: 0.7rem; /* Уменьшили шрифт, чтобы влезло */
+    white-space: nowrap;
+  }
+  .age-mark-nav { 
+    display: none; /* Скрываем 18+ в шапке на телефоне, чтобы не мешал */
+  }
 
+  /* --- ОСТАЛЬНЫЕ СЕКЦИИ --- */
   .section { padding: 72px 20px; }
   .section.dark {
     padding-left: 20px;
@@ -1112,7 +1128,7 @@ img { max-width: 100%; display: block; }
   .age-gate-mark { width: 62px; height: 62px; font-size: 1.15rem; }
   .age-gate-box h2 { font-size: 1.1rem; }
 
-  /* Мобильная адаптация площадок */
+  /* Площадки внизу главного экрана */
   .hero-platforms-wrap {
     bottom: 20px;
     padding: 0 16px;
