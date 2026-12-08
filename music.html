@@ -808,22 +808,32 @@ getAllTracks().forEach(track => {
   setState(anyAudioPlaying() ? 'playing' : 'paused');
 })();
 </script>
+
 <script>
+/* ---------- СКРОЛЛ К ТРЕКУ ПО ССЫЛКЕ ---------- */
 window.addEventListener('load', () => {
+  // Проверяем, есть ли в ссылке решетка (например, #trap-baby)
   if (window.location.hash) {
-    const id = window.location.hash.substring(1);
+    const id = window.location.hash.substring(1); // убираем решетку
     const trackElement = document.getElementById(id);
+
     if (trackElement) {
+      // Ждем 600 мс, чтобы отработали твои старые скрипты (которые кидают наверх)
+      // и чтобы успели подгрузиться картинки, иначе страница дернется.
       setTimeout(() => {
         trackElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        
+        // Красиво подсвечиваем трек БЕЛЫМ
         trackElement.style.transition = 'box-shadow 0.3s, border-color 0.3s';
-        trackElement.style.boxShadow = '0 0 30px rgba(200, 255, 0, 0.6)';
-        trackElement.style.borderColor = '#c8ff00';
+        trackElement.style.boxShadow = '0 0 30px rgba(255, 255, 255, 0.4)';
+        trackElement.style.borderColor = '#ffffff';
+        
+        // Убираем подсветку через 2.5 секунды
         setTimeout(() => {
           trackElement.style.boxShadow = '';
           trackElement.style.borderColor = '';
         }, 2500);
-      }, 600);
+      }, 600); // Задержка 600мс обязательна!
     }
   }
 });
