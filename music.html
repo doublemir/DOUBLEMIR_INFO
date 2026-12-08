@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=27">
 </head>
 <body>
 <div class="scroll-progress"></div>
@@ -239,7 +239,6 @@
     </div>
   </div>
 
-
   <!-- СИНГЛЫ -->
   <div class="album-block">
     <div class="album-header">
@@ -405,6 +404,7 @@
     history.scrollRestoration = 'manual';
   }
 
+  /* ИСПРАВЛЕНО ЗДЕСЬ (threshold: 0) */
   const revealElements = document.querySelectorAll('.reveal');
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
@@ -413,7 +413,7 @@
         observer.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.15 });
+  }, { threshold: 0 });
   revealElements.forEach(el => observer.observe(el));
 
   const progressBar = document.querySelector('.scroll-progress');
@@ -627,7 +627,6 @@ if (randomBtn) {
     playTrackAuto(first);
   });
 }
-/* Выключаем shuffle ТОЛЬКО при клике на название трека */
 getAllTracks().forEach(track => {
   const title = track.querySelector('.track-title');
   if (!title) return;
@@ -638,37 +637,28 @@ getAllTracks().forEach(track => {
     if (btn) btn.classList.remove('active');
   });
 });
-/* ---------- МЕТАДАННЫЕ + СИНХРОНИЗАЦИЯ ДЛЯ CONTROL CENTER / LOCK SCREEN ---------- */
+
 (function () {
   if (!('mediaSession' in navigator)) return;
-
   function updateMediaSession(track) {
     const titleEl = track.querySelector('.track-title');
     const audio = track.querySelector('audio');
     if (!audio) return;
-
     let coverUrl = '';
-
-    // 1. Индивидуальная обложка трека
     if (track.dataset.cover) {
       coverUrl = new URL(track.dataset.cover, window.location.href).href;
     } else {
-      // 2. Обложка альбома
       const albumBlock = track.closest('.album-block');
       if (albumBlock) {
         const coverImg = albumBlock.querySelector('.album-header-cover img');
         if (coverImg && coverImg.src) coverUrl = coverImg.src;
       }
     }
-
-    // Страховка от пробелов и скобок
     if (coverUrl) {
       try { coverUrl = encodeURI(decodeURI(coverUrl)); } catch (e) {}
     }
-
     let titleText = 'DOUBLEMIR';
     if (titleEl) titleText = titleEl.textContent.replace(/\s*E\s*$/, '').trim();
-
     navigator.mediaSession.metadata = new MediaMetadata({
       title: titleText,
       artist: 'DOUBLEMIR INFO',
@@ -682,8 +672,6 @@ getAllTracks().forEach(track => {
         { src: coverUrl, sizes: '512x512', type: 'image/jpeg' }
       ] : []
     });
-
-    // --- Кнопки в системном плеере ---
     try {
       navigator.mediaSession.setActionHandler('play',  () => audio.play());
       navigator.mediaSession.setActionHandler('pause', () => audio.pause());
@@ -691,7 +679,6 @@ getAllTracks().forEach(track => {
         audio.pause();
         audio.currentTime = 0;
       });
-      
       navigator.mediaSession.setActionHandler('seekto', (d) => {
         if (d.seekTime != null) audio.currentTime = d.seekTime;
       });
@@ -706,21 +693,10 @@ getAllTracks().forEach(track => {
         if (i < all.length - 1) all[i + 1].querySelector('audio')?.play();
       });
     } catch (e) {}
-
-    // --- Синхронизация play/pause и позиции ---
-      function syncState() {
-      // Смотрим, играет ли ХОТЬ ОДИН трек на странице
-      const anyPlaying = [...document.querySelectorAll('audio')].some(a => !a.paused);
-      navigator.mediaSession.playbackState = anyPlaying ? 'playing' : 'paused';
-    }
-
     function syncPosition() {
       if (!('setPositionState' in navigator.mediaSession)) return;
-
-      // Берём трек, который РЕАЛЬНО играет сейчас
       const playing = [...document.querySelectorAll('audio')].find(a => !a.paused);
       if (!playing || !playing.duration || !isFinite(playing.duration)) return;
-
       try {
         navigator.mediaSession.setPositionState({
           duration: playing.duration,
@@ -732,13 +708,11 @@ getAllTracks().forEach(track => {
     audio.addEventListener('timeupdate', syncPosition);
     audio.addEventListener('seeked', syncPosition);
     syncPosition();
- // Принудительно обновляем состояние после смены трека
     setTimeout(() => {
       const anyPlaying = [...document.querySelectorAll('audio')].some(a => !a.paused);
       navigator.mediaSession.playbackState = anyPlaying ? 'playing' : 'paused';
     }, 100);
   }
-
   document.querySelectorAll('.track').forEach(track => {
     const audio = track.querySelector('audio');
     if (!audio) return;
@@ -746,43 +720,19 @@ getAllTracks().forEach(track => {
   });
 })();
 
-  /* ---------- ПОДЕЛИТЬСЯ ТРЕКОМ (ВСЕ ТРЕКИ) ---------- */
   function shareTrack(trackName) {
     const anchorMap = {
-      'Девочка мечты(intro)': 'devochka-mechty',
-      'Мне похуй':            'mne-poxyi',
-      'Pull Up':              'pull-up',
-      'Егермейстер':          'jagermeister',
-      'Доля правды':          'dolya-pravdy',
-      'Наебал':               'naebal',
-      'Пантера':              'pantera',
-      'Похуй ваще':           'pohuy-vashe',
-      'Секс по телефону':     'sex-phone',
-      'Bad Star':             'bad-star',
-      'Влиятельный':          'vliyatelny',
-      'Треп хата':            'trap-hata',
-      'Yau':                  'yau',
-      'HAHAHA':               'hahaha',
-      'USA MONEY':            'usa-money',
-      'МОДЕЛЬ':               'model',
-      'Флоронсе':             'floronce',
-      'Это я':                'eto-ya',
-      'Bonus':                'bonus',
-      'Точка':                'tochka',
-      'DOUBLEMIR, gogi4, YMIP — откровения':          'otkrovenia',
-      'D-EY feat. DOUBLEMIR — Trap Baby':             'trap-baby',
-      'Стерва':                                       'sterva',
-      'YMIP feat. DOUBLEMIR — only SEX':              'only-sex',
-      'W double, DOUBLEMIR — clean girl':             'clean-girl',
-      'DOUBLEMIR, PLOHOYTARASIK — PROJECT X':         'project-x',
-      'DOUBLEMIR feat. stepanenko — Взгляды под луной':'vzglyady',
-      'Лабубу':                                       'labubu',
-      'Жизнь моя':                                    'zhizn-moya',
-      'Будешь со мной':                               'budes-so-mnoy',
-      'Боль':                                         'bol',
-      'Блондинка':                                    'blondinka',
-      'АйАйАй':                                       'ay-ay-ay',
-      '2026':                                         '2026'
+      'Девочка мечты(intro)': 'devochka-mechty', 'Мне похуй': 'mne-poxyi', 'Pull Up': 'pull-up',
+      'Егермейстер': 'jagermeister', 'Доля правды': 'dolya-pravdy', 'Наебал': 'naebal',
+      'Пантера': 'pantera', 'Похуй ваще': 'pohuy-vashe', 'Секс по телефону': 'sex-phone',
+      'Bad Star': 'bad-star', 'Влиятельный': 'vliyatelny', 'Треп хата': 'trap-hata',
+      'Yau': 'yau', 'HAHAHA': 'hahaha', 'USA MONEY': 'usa-money', 'МОДЕЛЬ': 'model',
+      'Флоронсе': 'floronce', 'Это я': 'eto-ya', 'Bonus': 'bonus', 'Точка': 'tochka',
+      'DOUBLEMIR, gogi4, YMIP — откровения': 'otkrovenia', 'D-EY feat. DOUBLEMIR — Trap Baby': 'trap-baby',
+      'Стерва': 'sterva', 'YMIP feat. DOUBLEMIR — only SEX': 'only-sex', 'W double, DOUBLEMIR — clean girl': 'clean-girl',
+      'DOUBLEMIR, PLOHOYTARASIK — PROJECT X': 'project-x', 'DOUBLEMIR feat. stepanenko — Взгляды под луной': 'vzglyady',
+      'Лабубу': 'labubu', 'Жизнь моя': 'zhizn-moya', 'Будешь со мной': 'budes-so-mnoy',
+      'Боль': 'bol', 'Блондинка': 'blondinka', 'АйАйАй': 'ay-ay-ay', '2026': '2026'
     };
     const anchor = anchorMap[trackName] || '';
     const baseUrl = window.location.origin + window.location.pathname;
@@ -793,19 +743,11 @@ getAllTracks().forEach(track => {
     const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
     const isYandex = /YaBrowser/i.test(navigator.userAgent);
     if (isMobile && !isYandex && navigator.share) {
-      navigator.share({
-        title: 'DOUBLEMIR INFO — ' + trackName,
-        text: text,
-        url: url
-      }).catch(() => {});
+      navigator.share({ title: 'DOUBLEMIR INFO — ' + trackName, text: text, url: url }).catch(() => {});
       return;
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(fullText).then(() => {
-        showCopied(trackName);
-      }).catch(() => {
-        fallbackCopy(fullText, trackName);
-      });
+      navigator.clipboard.writeText(fullText).then(() => { showCopied(trackName); }).catch(() => { fallbackCopy(fullText, trackName); });
       return;
     }
     fallbackCopy(fullText, trackName);
@@ -814,15 +756,11 @@ getAllTracks().forEach(track => {
   function showCopied(trackName) {
     const buttons = document.querySelectorAll('.share-btn');
     buttons.forEach(btn => {
-      if (btn.textContent.includes('Поделиться') &&
-          btn.getAttribute('onclick').includes(trackName)) {
+      if (btn.textContent.includes('Поделиться') && btn.getAttribute('onclick').includes(trackName)) {
         const original = btn.textContent;
         btn.textContent = '✓ Скопировано';
         btn.classList.add('copied');
-        setTimeout(() => {
-          btn.textContent = original;
-          btn.classList.remove('copied');
-        }, 1800);
+        setTimeout(() => { btn.textContent = original; btn.classList.remove('copied'); }, 1800);
       }
     });
   }
@@ -838,33 +776,16 @@ getAllTracks().forEach(track => {
     ta.select();
     try {
       const ok = document.execCommand('copy');
-      if (ok) {
-        showCopied(trackName);
-      } else {
-        prompt('Скопируйте ссылку:', text);
-      }
-    } catch (e) {
-      prompt('Скопируйте ссылку:', text);
-    }
+      if (ok) { showCopied(trackName); } else { prompt('Скопируйте ссылку:', text); }
+    } catch (e) { prompt('Скопируйте ссылку:', text); }
     document.body.removeChild(ta);
   }
 </script>
 <script>
-/* ---------- ГЛОБАЛЬНАЯ СИНХРОНИЗАЦИЯ PLAYBACK STATE ---------- */
 (function () {
   if (!('mediaSession' in navigator)) return;
-
-  function anyAudioPlaying() {
-    return [...document.querySelectorAll('audio')].some(a => !a.paused);
-  }
-
-  function setState(state) {
-    if (navigator.mediaSession.playbackState !== state) {
-      navigator.mediaSession.playbackState = state;
-    }
-  }
-
-  // play: ставим 'playing' СРАЗУ и ещё раз через 0 мс — никаких задержек
+  function anyAudioPlaying() { return [...document.querySelectorAll('audio')].some(a => !a.paused); }
+  function setState(state) { if (navigator.mediaSession.playbackState !== state) { navigator.mediaSession.playbackState = state; } }
   document.addEventListener('play', (e) => {
     if (e.target && e.target.tagName === 'AUDIO') {
       setState('playing');
@@ -873,91 +794,48 @@ getAllTracks().forEach(track => {
       setTimeout(() => setState('playing'), 150);
     }
   }, true);
-
-  // pause: ставим 'paused' ТОЛЬКО если больше никто не играет
   document.addEventListener('pause', (e) => {
     if (e.target && e.target.tagName === 'AUDIO') {
-      setTimeout(() => {
-        if (!anyAudioPlaying()) setState('paused');
-      }, 50);
+      setTimeout(() => { if (!anyAudioPlaying()) setState('paused'); }, 50);
     }
   }, true);
-
-  // ended: аналогично pause
   document.addEventListener('ended', (e) => {
     if (e.target && e.target.tagName === 'AUDIO') {
-      setTimeout(() => {
-        if (!anyAudioPlaying()) setState('paused');
-      }, 50);
+      setTimeout(() => { if (!anyAudioPlaying()) setState('paused'); }, 50);
     }
   }, true);
-
-  // Страховочный поллинг — если что-то пропустилось
-  setInterval(() => {
-    setState(anyAudioPlaying() ? 'playing' : 'paused');
-  }, 500);
-
+  setInterval(() => { setState(anyAudioPlaying() ? 'playing' : 'paused'); }, 500);
   setState(anyAudioPlaying() ? 'playing' : 'paused');
 })();
 </script>
 <script>
-/* ---------- СКРОЛЛ К ТРЕКУ ПО ССЫЛКЕ ---------- */
 window.addEventListener('load', () => {
-  // Проверяем, есть ли в ссылке решетка (например, #trap-baby)
   if (window.location.hash) {
-    const id = window.location.hash.substring(1); // убираем решетку
+    const id = window.location.hash.substring(1);
     const trackElement = document.getElementById(id);
-
     if (trackElement) {
-      // Ждем 600 мс, чтобы отработали твои старые скрипты (которые кидают наверх)
-      // и чтобы успели подгрузиться картинки, иначе страница дернется.
       setTimeout(() => {
         trackElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        
-        // Красиво подсвечиваем трек, чтобы было видно, куда привела ссылка
         trackElement.style.transition = 'box-shadow 0.3s, border-color 0.3s';
         trackElement.style.boxShadow = '0 0 30px rgba(200, 255, 0, 0.6)';
         trackElement.style.borderColor = '#c8ff00';
-        
-        // Убираем подсветку через 2.5 секунды
         setTimeout(() => {
           trackElement.style.boxShadow = '';
           trackElement.style.borderColor = '';
         }, 2500);
-      }, 600); // Задержка 600мс обязательна!
+      }, 600);
     }
   }
 });
 </script>
 <script>
-  /* ---------- ГЛОБАЛЬНЫЙ ЗАПРЕТ КОПИРОВАНИЯ (КРОМЕ ССЫЛОК И КНОПОК) ---------- */
   document.addEventListener('DOMContentLoaded', () => {
-    // Селекторы элементов, на которых копирование и правый клик РАЗРЕШЕНЫ
     const allowedSelectors = 'a, button, audio, input, .socials *, .platforms *';
-
-    function isAllowed(target) {
-      return target && target.closest && target.closest(allowedSelectors);
-    }
-
-    // Запрет копирования (Ctrl+C / Cmd+C)
-    document.addEventListener('copy', e => {
-      if (!isAllowed(e.target)) e.preventDefault();
-    });
-
-    // Запрет вырезания (Ctrl+X / Cmd+X)
-    document.addEventListener('cut', e => {
-      if (!isAllowed(e.target)) e.preventDefault();
-    });
-
-    // Запрет правой кнопки мыши (чтобы нельзя было нажать "Копировать")
-    document.addEventListener('contextmenu', e => {
-      if (!isAllowed(e.target)) e.preventDefault();
-    });
-
-    // Запрет перетаскивания (чтобы нельзя было перетащить картинку или текст)
-    document.addEventListener('dragstart', e => {
-      if (!isAllowed(e.target)) e.preventDefault();
-    });
+    function isAllowed(target) { return target && target.closest && target.closest(allowedSelectors); }
+    document.addEventListener('copy', e => { if (!isAllowed(e.target)) e.preventDefault(); });
+    document.addEventListener('cut', e => { if (!isAllowed(e.target)) e.preventDefault(); });
+    document.addEventListener('contextmenu', e => { if (!isAllowed(e.target)) e.preventDefault(); });
+    document.addEventListener('dragstart', e => { if (!isAllowed(e.target)) e.preventDefault(); });
   });
 </script>
 </body>
