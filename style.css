@@ -1153,3 +1153,44 @@ img { max-width: 100%; display: block; }
     padding: 16px;
   }
 }
+/* ---------- ИДЕАЛЬНАЯ МОБИЛЬНАЯ ШАПКА (В ОДНУ СТРОКУ) ---------- */
+@media (max-width: 800px) {
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 12px; /* Уменьшили боковые отступы */
+    flex-wrap: nowrap;
+  }
+  
+  /* Уменьшаем логотип в шапке, чтобы дать место меню */
+  .logo { 
+    font-size: 0.85rem; 
+    letter-spacing: 1px; /* Убрали широкий интервал */
+    margin-right: 8px;
+    white-space: nowrap;
+  }
+
+  /* Меню */
+  .nav nav { 
+    display: flex; 
+    align-items: center;
+    gap: 10px; /* Аккуратные отступы между ссылками */
+    white-space: nowrap;
+  }
+  
+  .nav nav a { 
+    font-size: 0.72rem; /* Читаемый шрифт, не слишком мелкий */
+    letter-spacing: 0;
+    margin: 0;
+  }
+  
+  /* Возвращаем 18+ на место, делаем его аккуратным */
+  .age-mark-nav { 
+    display: inline-flex; 
+    font-size: 0.6rem;
+    padding: 1px 5px;
+    border-radius: 3px;
+    margin-left: 2px;
+  }
+}
