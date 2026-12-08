@@ -929,5 +929,36 @@ window.addEventListener('load', () => {
   }
 });
 </script>
+<script>
+  /* ---------- ГЛОБАЛЬНЫЙ ЗАПРЕТ КОПИРОВАНИЯ (КРОМЕ ССЫЛОК И КНОПОК) ---------- */
+  document.addEventListener('DOMContentLoaded', () => {
+    // Селекторы элементов, на которых копирование и правый клик РАЗРЕШЕНЫ
+    const allowedSelectors = 'a, button, audio, input, .socials *, .platforms *';
+
+    function isAllowed(target) {
+      return target && target.closest && target.closest(allowedSelectors);
+    }
+
+    // Запрет копирования (Ctrl+C / Cmd+C)
+    document.addEventListener('copy', e => {
+      if (!isAllowed(e.target)) e.preventDefault();
+    });
+
+    // Запрет вырезания (Ctrl+X / Cmd+X)
+    document.addEventListener('cut', e => {
+      if (!isAllowed(e.target)) e.preventDefault();
+    });
+
+    // Запрет правой кнопки мыши (чтобы нельзя было нажать "Копировать")
+    document.addEventListener('contextmenu', e => {
+      if (!isAllowed(e.target)) e.preventDefault();
+    });
+
+    // Запрет перетаскивания (чтобы нельзя было перетащить картинку или текст)
+    document.addEventListener('dragstart', e => {
+      if (!isAllowed(e.target)) e.preventDefault();
+    });
+  });
+</script>
 </body>
 </html>
