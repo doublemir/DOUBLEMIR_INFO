@@ -1135,41 +1135,110 @@ img { max-width: 100%; display: block; }
   }
 }
 
-/* ---------- ИДЕАЛЬНАЯ МОБИЛЬНАЯ ШАПКА (В ОДНУ СТРОКУ) ---------- */
+/* ============================================================
+   ПРЕМИАЛЬНОЕ МОБИЛЬНОЕ МЕНЮ (БУРГЕР)
+   ============================================================ */
+
+/* По умолчанию (на компьютере) бургер скрыт */
+.mobile-menu-btn {
+  display: none;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  flex-direction: column;
+  gap: 5px;
+  z-index: 1001; /* Поверх меню */
+}
+
+.mobile-menu-btn span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--text);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
 @media (max-width: 800px) {
   .nav {
+    padding: 16px 20px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 14px 12px;
     flex-wrap: nowrap;
   }
-  
-  .logo { 
-    font-size: 0.85rem; 
-    letter-spacing: 1px;
-    margin-right: 8px;
-    white-space: nowrap;
+
+  .logo {
+    font-size: 1rem;
+    letter-spacing: 2px;
   }
 
-  .nav nav { 
-    display: flex; 
+  /* Показываем бургер на телефонах */
+  .mobile-menu-btn {
+    display: flex;
+  }
+
+  /* Стили для выпадающего меню */
+  .nav nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(10, 10, 10, 0.85);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
     align-items: center;
-    gap: 10px;
-    white-space: nowrap;
+    gap: 30px;
+    
+    /* Скрыто по умолчанию */
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-20px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    z-index: 1000;
   }
-  
-  .nav nav a { 
-    font-size: 0.72rem;
-    letter-spacing: 0;
+
+  /* Крупные шрифты для мобильного меню */
+  .nav nav a {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 1.2rem; /* Большие и читаемые */
+    font-weight: 600;
+    letter-spacing: 2px;
     margin: 0;
+    opacity: 0.8;
+    transition: opacity 0.2s, color 0.2s;
   }
-  
-  .age-mark-nav { 
-    display: inline-flex; 
-    font-size: 0.6rem;
-    padding: 1px 5px;
-    border-radius: 3px;
-    margin-left: 2px;
+
+  .nav nav a:hover {
+    opacity: 1;
+    color: var(--accent);
+  }
+
+  .age-mark-nav {
+    font-size: 0.8rem;
+    padding: 4px 12px;
+    margin-top: 10px;
+  }
+
+  /* КЛАСС, КОТОРЫЙ ВКЛЮЧАЕТ МЕНЮ */
+  .nav.menu-open nav {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  /* Анимация бургера в крестик */
+  .nav.menu-open .mobile-menu-btn span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+  .nav.menu-open .mobile-menu-btn span:nth-child(2) {
+    opacity: 0;
+  }
+  .nav.menu-open .mobile-menu-btn span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
   }
 }

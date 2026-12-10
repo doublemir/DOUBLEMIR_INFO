@@ -848,5 +848,31 @@ window.addEventListener('load', () => {
     document.addEventListener('dragstart', e => { if (!isAllowed(e.target)) e.preventDefault(); });
   });
 </script>
+
+<script>
+  /* ---------- ЛОГИКА МОБИЛЬНОГО МЕНЮ ---------- */
+  document.addEventListener('DOMContentLoaded', () => {
+    const menuBtn = document.getElementById('mobileMenuBtn');
+    const navHeader = document.querySelector('.nav');
+    const navLinks = document.querySelectorAll('.nav nav a');
+
+    if (menuBtn && navHeader) {
+      // Открытие/закрытие по кнопке
+      menuBtn.addEventListener('click', () => {
+        navHeader.classList.toggle('menu-open');
+        // Блокируем скролл страницы, когда меню открыто
+        document.body.style.overflow = navHeader.classList.contains('menu-open') ? 'hidden' : '';
+      });
+
+      // Закрытие меню при клике на любую ссылку
+      navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          navHeader.classList.remove('menu-open');
+          document.body.style.overflow = '';
+        });
+      });
+    }
+  });
+</script>
 </body>
 </html>

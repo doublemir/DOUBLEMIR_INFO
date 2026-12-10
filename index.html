@@ -41,9 +41,19 @@
 </div>
 
 <!-- НАВИГАЦИЯ -->
+<!-- НАВИГАЦИЯ -->
 <header class="nav">
   <div class="logo">DOUBLEMIR</div>
-  <nav>
+  
+  <!-- Кнопка бургер (видна только на телефонах) -->
+  <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Меню">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <!-- Само меню -->
+  <nav id="mainNav">
     <a href="#about">Обо мне</a>
     <a href="#discography">Дискография</a>
     <a href="music.html">Музыка</a>
@@ -506,6 +516,32 @@
     document.addEventListener('dragstart', e => {
       if (!isAllowed(e.target)) e.preventDefault();
     });
+  });
+</script>
+
+<script>
+  /* ---------- ЛОГИКА МОБИЛЬНОГО МЕНЮ ---------- */
+  document.addEventListener('DOMContentLoaded', () => {
+    const menuBtn = document.getElementById('mobileMenuBtn');
+    const navHeader = document.querySelector('.nav');
+    const navLinks = document.querySelectorAll('.nav nav a');
+
+    if (menuBtn && navHeader) {
+      // Открытие/закрытие по кнопке
+      menuBtn.addEventListener('click', () => {
+        navHeader.classList.toggle('menu-open');
+        // Блокируем скролл страницы, когда меню открыто
+        document.body.style.overflow = navHeader.classList.contains('menu-open') ? 'hidden' : '';
+      });
+
+      // Закрытие меню при клике на любую ссылку
+      navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          navHeader.classList.remove('menu-open');
+          document.body.style.overflow = '';
+        });
+      });
+    }
   });
 </script>
 </body>
